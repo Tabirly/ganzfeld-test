@@ -1,0 +1,1390 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ganzfeld Testi: Ücretsiz Altıncı His Deneyi</title>
+<meta name="description" content="Pembe veya beyaz gürültü eşliğinde izlenimlerini yaz, çiz ve dört hedef arasından doğru olanı tahmin et.">
+<style>
+    /* =================================================================
+       SAF CSS: RENK DEĞİŞKENLERİ & KARANLIK MOD
+       ================================================================= */
+    :root {
+      /* Ethereal Light Theme Variables */
+      --c-bg: #f8fafc;
+      --app-bg: linear-gradient(135deg, #f0f4fd 0%, #fdfbfb 50%, #f3f5fa 100%);
+      --c-sidebar: rgba(255, 255, 255, 0.5);
+      --c-card: rgba(255, 255, 255, 0.65);
+      --c-inset: rgba(241, 245, 249, 0.6);
+      --c-text: #334155;
+      --c-text-mut: #64748b;
+      --c-border: rgba(255, 255, 255, 0.6);
+      
+      --c-primary: #8b5cf6;
+      --c-primary-h: #7c3aed;
+      
+      --c-danger: #ef4444;
+      --c-danger-h: #dc2626;
+      --c-danger-bg: #fee2e2;
+      --c-danger-txt: #991b1b;
+      
+      --c-success-bg: #dcfce3;
+      --c-success-txt: #166534;
+      
+      --c-btn-sec: rgba(255, 255, 255, 0.8);
+      --c-btn-sec-h: rgba(255, 255, 255, 1);
+      --c-btn-sec-txt: #475569;
+      
+      --shadow-sm: 0 2px 4px rgba(139, 92, 246, 0.05);
+      --shadow-md: 0 8px 16px rgba(139, 92, 246, 0.08), 0 2px 4px rgba(139, 92, 246, 0.04);
+      --shadow-lg: 0 15px 30px rgba(139, 92, 246, 0.12), 0 5px 10px rgba(139, 92, 246, 0.06);
+    }
+
+    /* Temel Ayarlar */
+    .esp-takeover, .esp-takeover *, .esp-takeover *::before, .esp-takeover *::after, .modal-overlay, .modal-overlay *, .modal-overlay *::before, .modal-overlay *::after { box-sizing: border-box; }
+    .esp-takeover, .modal-overlay, .toast {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+
+    /* =================================================================
+       YAPI VE DÜZEN SINIFLARI
+       ================================================================= */
+    .esp-takeover {
+      position: relative; min-height: 100vh; scroll-margin-top: 16px;
+      display: flex; flex-direction: column;
+      background: var(--app-bg); color: var(--c-text); background-attachment: scroll;
+    }
+    @media (min-width: 768px) { 
+      .esp-takeover { flex-direction: row; } 
+    }
+
+    .app-sidebar {
+      background: var(--c-sidebar); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border-right: 1px solid var(--c-border); width: 100%; padding: 1.5rem;
+      flex-shrink: 0; box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1);
+      display: flex; flex-direction: column; gap: 1.5rem;
+    }
+    @media (min-width: 768px) { .app-sidebar { width: 18rem; position: sticky; top: 16px; align-self: flex-start; max-height: calc(100vh - 32px); overflow-y: auto; } }
+
+    .app-main { flex: none; min-width: 0; padding: 1rem; background: var(--c-bg); position: relative; }
+    @media (min-width: 768px) { .app-main { flex: 1; padding: 2rem; } }
+    @media (min-width: 1024px) { .app-main { padding: 2.5rem; } }
+
+    .max-w-7xl { max-width: 80rem; margin: 0 auto; }
+    .max-w-4xl { max-width: 56rem; margin: 0 auto; }
+    .max-w-3xl { max-width: 48rem; margin: 0 auto; }
+    .max-w-2xl { max-width: 42rem; margin: 0 auto; }
+
+    /* =================================================================
+       BİLEŞENLER (COMPONENTS)
+       ================================================================= */
+    
+    /* Navigasyon */
+    .nav-btn {
+      width: 100%; text-align: left; padding: 0.625rem 0.75rem; 
+      border-radius: 0.5rem; font-weight: 500; font-size: 0.875rem; 
+      color: var(--c-text-mut); background: transparent; border: none; 
+      cursor: pointer; transition: background 0.2s, color 0.2s;
+    }
+    .nav-btn:hover { background: var(--c-inset); }
+    .nav-btn.active { background: var(--c-primary); color: #fff; }
+    .sidebar-title { font-size: 0.75rem; font-weight: 600; text-transform: uppercase; color: var(--c-text-mut); letter-spacing: 0.05em; margin-bottom: 0.5rem; }
+
+    /* Kartlar */
+    .card { background: var(--c-card); border-radius: 0.75rem; box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1); padding: 1.25rem; margin-bottom: 1.5rem; }
+    @media (min-width: 768px) { .card { padding: 1.5rem; } }
+    .card-inset { background: var(--c-inset); border-radius: 0.5rem; padding: 1rem; }
+
+    /* Butonlar */
+    .btn {
+      padding: 0.5rem 1rem; border-radius: 0.5rem; font-weight: 500; font-size: 0.875rem; 
+      cursor: pointer; border: none; transition: all 0.2s; 
+      display: inline-flex; align-items: center; justify-content: center;
+      font-family: inherit;
+    }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn.primary { background: var(--c-primary); color: #fff; }
+    .btn.primary:hover:not(:disabled) { background: var(--c-primary-h); }
+    .btn.secondary { background: var(--c-btn-sec); color: var(--c-btn-sec-txt); box-shadow: var(--shadow-sm); border: 1px solid rgba(255,255,255,0.8); backdrop-filter: blur(4px); }
+    .btn.secondary:hover:not(:disabled) { background: var(--c-btn-sec-h); }
+    .btn.warn { background: var(--c-danger); color: #fff; }
+    .btn.warn:hover:not(:disabled) { background: var(--c-danger-h); }
+    
+    .btn-tiny { padding: 0.25rem 0.5rem; border-radius: 0.375rem; font-size: 0.75rem; font-weight: 500; cursor: pointer; border: none; transition: all 0.2s; }
+    .btn-tiny.secondary { background: var(--c-btn-sec); color: var(--c-btn-sec-txt); box-shadow: var(--shadow-sm); border: 1px solid rgba(255,255,255,0.8); backdrop-filter: blur(4px); }
+    .btn-tiny.secondary:hover { background: var(--c-btn-sec-h); }
+    .btn-tiny.red { background: var(--c-danger-bg); color: var(--c-danger-txt); }
+
+    /* Form Elemanları */
+    .input, .textarea {
+      width: 100%; padding: 0.5rem 0.75rem; border-radius: 0.5rem; 
+      border: 1px solid var(--c-border); background: var(--c-card); 
+      color: var(--c-text); font-family: inherit; font-size: 0.875rem;
+    }
+    .input:focus, .textarea:focus { outline: none; border-color: var(--c-primary); box-shadow: 0 0 0 2px rgba(79, 70, 229, 0.2); }
+    .label { display: block; font-size: 0.875rem; font-weight: 500; color: var(--c-text); margin-bottom: 0.25rem; }
+
+    /* Chipler */
+    .chip { display: inline-block; padding: 0.25rem 0.75rem; border-radius: 9999px; font-size: 0.75rem; font-weight: 500; }
+    .chip.indigo { background: rgba(79, 70, 229, 0.1); color: var(--c-primary); }
+    
+    .chip.green { background: var(--c-success-bg); color: var(--c-success-txt); }
+    .chip.red { background: var(--c-danger-bg); color: var(--c-danger-txt); }
+
+    /* Grid Sistemleri */
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem; }
+    .col-span-2 { grid-column: span 2 / span 2; }
+    
+    .grid-dashboard { display: grid; grid-template-columns: 1fr; gap: 1.5rem; }
+    @media (min-width: 1024px) { 
+      .grid-dashboard { grid-template-columns: repeat(3, minmax(0, 1fr)); } 
+      .dash-main { grid-column: span 2 / span 2; }
+      .dash-side { grid-column: span 1 / span 1; }
+    }
+    
+    .ganz-grid { display: grid; grid-template-columns: 1fr; gap: 0.75rem; }
+    @media (min-width: 640px) { .ganz-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    
+    .stats-panel { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; text-align: center; padding: 1rem; background: var(--c-inset); border-radius: 0.5rem; margin-bottom: 1.5rem; }
+
+    /* Tablolar */
+    .table-responsive { overflow-x: auto; }
+    .data-table { width: 100%; min-width: 100%; text-align: left; border-collapse: collapse; font-size: 0.875rem; }
+    .data-table th { padding: 0.75rem 0.5rem; text-transform: uppercase; font-size: 0.75rem; color: var(--c-text-mut); background: var(--c-inset); font-weight: 600; border-bottom: 1px solid var(--c-border); }
+    .data-table td { padding: 0.75rem 0.5rem; border-bottom: 1px solid var(--c-border); }
+
+    /* Modals & Toasts */
+    .modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.5); backdrop-filter: blur(4px); display: flex; align-items: center; justify-content: center; padding: 1rem; z-index: 99990; }
+    .hidden { display: none !important; }
+    .modal-box { background: var(--c-card); border-radius: 0.5rem; box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1); max-width: 24rem; width: 100%; padding: 1.5rem; }
+    
+    .toast { position: fixed; bottom: 1rem; right: 1rem; background: var(--c-primary); color: #fff; padding: 0.75rem 1.25rem; border-radius: 0.5rem; box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1); z-index: 99991; transition: all 0.3s; transform: translateY(4rem); opacity: 0; font-size: 0.875rem; font-weight: 500; }
+    .toast.show { transform: translateY(0); opacity: 1; }
+
+    /* Özel Alanlar */
+    .status-block { padding: 1rem; border-radius: 0.5rem; margin-bottom: 1rem; text-align: center; }
+    .status-block.success { background: var(--c-success-bg); color: var(--c-success-txt); }
+    .status-block.error { background: var(--c-danger-bg); color: var(--c-danger-txt); }
+    
+    .guide-link { display: block; padding: 0.75rem; border-radius: 0.375rem; background: var(--c-inset); text-decoration: none; color: inherit; transition: background 0.2s; }
+    .guide-link:hover { background: var(--c-border); }
+    
+    .ring-success { box-shadow: 0 0 0 2px #22c55e; }
+    .ring-error { box-shadow: 0 0 0 2px #ef4444; }
+
+    /* Yardımcı Sınıflar (Utility) */
+    .text-center { text-align: center; }
+    .text-left { text-align: left; }
+    .font-medium { font-weight: 500; }
+    .font-bold { font-weight: 700; }
+    .text-sm { font-size: 0.875rem; }
+    .text-xs { font-size: 0.75rem; }
+    .text-lg { font-size: 1.125rem; }
+    .text-xl { font-size: 1.25rem; }
+    .text-3xl { font-size: 1.875rem; letter-spacing: -0.025em; margin: 0; }
+    .text-muted { color: var(--c-text-mut); }
+    .text-green-500 { color: #22c55e; }
+    .text-red-500 { color: #ef4444; }
+    
+    .mb-2 { margin-bottom: 0.5rem; }
+    .mb-4 { margin-bottom: 1rem; }
+    .mb-6 { margin-bottom: 1.5rem; }
+    .mt-1 { margin-top: 0.25rem; }
+    .mt-2 { margin-top: 0.5rem; }
+    .mt-4 { margin-top: 1rem; }
+    .mt-6 { margin-top: 1.5rem; }
+    .pt-6 { padding-top: 1.5rem; }
+    .p-0 { padding: 0 !important; }
+    
+    .w-full { width: 100%; }
+    .flex { display: flex; }
+    .flex-col { flex-direction: column; }
+    .flex-row { flex-direction: row; }
+    .flex-wrap { flex-wrap: wrap; }
+    .flex-1 { flex: 1; }
+    .justify-between { justify-content: space-between; }
+    .items-center { align-items: center; }
+    .gap-2 { gap: 0.5rem; }
+    .gap-3 { gap: 0.75rem; }
+    .gap-4 { gap: 1rem; }
+    
+    .space-y-2 > * + * { margin-top: 0.5rem; }
+    .space-y-3 > * + * { margin-top: 0.75rem; }
+    .space-y-4 > * + * { margin-top: 1rem; }
+    .space-y-6 > * + * { margin-top: 1.5rem; }
+    
+    .uppercase { text-transform: uppercase; }
+    .whitespace-pre-wrap { white-space: pre-wrap; }
+    .truncate { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .mono { font-family: monospace; }
+    .bg-inset { background: var(--c-inset); }
+    .bg-gray-200 { background: #e5e7eb; }
+    .esp-takeover .bg-gray-200 { background: #374151; }
+    
+    .border-t { border-top: 1px solid var(--c-border); }
+    .border-b { border-bottom: 1px solid var(--c-border); }
+
+    /* --- İndüksiyon (Pacer) Animasyonu --- */
+    .pacer-container {
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      padding: 2rem 0; min-height: 250px;
+    }
+    .pacer-circle {
+      width: 100px; height: 100px; border-radius: 50%;
+      background: radial-gradient(circle, var(--c-primary) 0%, transparent 80%);
+      opacity: 0.6; filter: blur(4px);
+      animation: breathe 8s infinite ease-in-out;
+    }
+    @keyframes breathe {
+      0% { transform: scale(0.8); opacity: 0.3; }
+      50% { transform: scale(2.5); opacity: 0.8; }
+      100% { transform: scale(0.8); opacity: 0.3; }
+    }
+    .audio-controls {
+      display: flex; flex-direction: column; gap: 1rem; width: 100%; max-width: 420px; margin: 0 auto;
+      background: rgba(255,255,255,0.4); padding: 1rem; border-radius: 0.75rem; border: 1px solid rgba(255,255,255,0.6);
+      backdrop-filter: blur(8px); box-shadow: var(--shadow-sm);
+    }
+
+    .sketch-container {
+      width: 100%; position: relative; margin-top: 1rem;
+      border: 1px solid rgba(255,255,255,0.8); border-radius: 0.5rem; background: rgba(255,255,255,0.7);
+      box-shadow: inset 0 2px 4px rgba(0,0,0,0.02); overflow: hidden;
+    }
+    .sketchpad {
+      width: 100%; height: 250px; cursor: crosshair; display: block; touch-action: none;
+    }
+      /* Eksik yardımcı sınıflar */
+    .text-danger { color: var(--c-danger); }
+    .text-primary { color: var(--c-primary); }
+    .text-yellow-600 { color: #ca8a04; }
+    .text-2xl { font-size: 1.5rem; line-height: 2rem; }
+    .border { border: 1px solid var(--c-border); }
+    .border-primary { border: 1px solid var(--c-primary); }
+    .border-yellow-500 { border-color: #eab308; }
+    .border-l-4 { border-left-width: 4px; border-left-style: solid; }
+    .my-6 { margin-top: 1.5rem; margin-bottom: 1.5rem; }
+    .mt-3 { margin-top: 0.75rem; }
+    .mt-8 { margin-top: 2rem; }
+    .mb-1 { margin-bottom: 0.25rem; }
+    .mb-3 { margin-bottom: 0.75rem; }
+    .p-2 { padding: 0.5rem; }
+    .p-3 { padding: 0.75rem; }
+    .p-4 { padding: 1rem; }
+    .rounded-md { border-radius: 0.375rem; }
+    .justify-end { justify-content: flex-end; }
+    .mx-auto { margin-left: auto; margin-right: auto; }
+    @media (min-width: 768px) { .md\:flex-row { flex-direction: row; } }
+  
+    body { margin: 0; }
+    button.guide-link { width: 100%; border: none; cursor: pointer; text-align: left; font: inherit; }
+    .credit { text-align: center; font-size: 0.75rem; color: var(--c-text-mut); margin: 2rem 0 0; }
+    .credit a { color: inherit; }
+</style>
+</head>
+<body>
+<noscript><p>Bu test için tarayıcında JavaScript açık olmalı.</p></noscript>
+<div class="esp-takeover">
+    
+    <aside class="app-sidebar">
+      <div class="flex items-center justify-between">
+        </div>
+
+      <nav class="space-y-3">
+        <h2 class="sidebar-title" id="nav_title">Modüller</h2>
+        <div class="space-y-2" id="nav-container">
+        </div>
+      </nav>
+
+      <div class="space-y-3 pt-6 border-t" style="margin-top: auto;">
+        <h2 class="sidebar-title" id="data_title">Veri</h2>
+        <div class="grid-2">
+          <button class="btn secondary" data-action="export-json" id="btn_json"></button>
+          <button class="btn secondary" data-action="export-csv" id="btn_csv"></button>
+          <button class="btn secondary" data-action="share-image" id="btn_png"></button>
+          
+          <label class="btn secondary text-center" id="lbl_json" style="cursor: pointer;">
+            JSON Yükle
+            <input accept="application/json" class="hidden" data-action="import-json" type="file" />
+          </label>
+
+          <button class="btn warn col-span-2" data-action="clear-data" id="btn_clear"></button>
+        </div>
+        <p class="text-xs text-muted text-center mt-2" id="privacy_note"></p>
+      </div>
+    </aside>
+
+    <main class="app-main">
+      <div class="mb-6" id="view-header">
+      </div>
+      <div class="max-w-7xl" id="view-content">
+      </div>
+      <p class="credit">Bu araç <a href="https://tabirly.com/araclar/altinci-his-araclari/" target="_blank" rel="nofollow noopener">Tabirly</a> tarafından hazırlandı.</p>
+    </main>
+  </div>
+
+  <div class="modal-overlay hidden" id="modal">
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <h3 class="text-lg font-medium mb-4" id="modal-title">Onay</h3>
+      <p class="text-sm text-muted mb-6" id="modal-message">Bu işlem geri alınamaz. Emin misiniz?</p>
+      <div class="flex justify-end gap-3">
+        <button class="btn secondary" id="modal-cancel">İptal</button>
+        <button class="btn warn" id="modal-confirm">Onayla</button>
+      </div>
+    </div>
+  </div>
+<script>
+(function() {
+
+  // =================================================================
+
+  function calculateSimilarity(userText, targetTags) {
+    if (!userText) return { score: 0, matched: [] };
+    const text = userText.toLocaleLowerCase(LANG === 'tr' ? 'tr-TR' : 'en-US').replace(/[.,!?;:()]/g, '');
+    const words = text.split(/\s+/);
+    const matched = [];
+    targetTags.forEach(tag => {
+      const hit = tag.indexOf(' ') > -1 ? text.includes(tag) : words.some(w => w === tag || (w.startsWith(tag) && w.length <= tag.length + (tag.length < 3 ? 3 : 6)));
+      if (hit) {
+        if (!matched.includes(tag)) matched.push(tag);
+      }
+    });
+    const maxExpected = Math.min(targetTags.length, 5);
+    let score = maxExpected > 0 ? Math.round((matched.length / maxExpected) * 100) : 0;
+    if (score > 100) score = 100;
+    return { score, matched };
+  }
+
+  let ctx, drawing = false, winBound = false;
+  function initCanvas() {
+    const cvs = document.getElementById('sketchpad');
+    if (!cvs) return;
+    cvs.width = cvs.offsetWidth;
+    cvs.height = cvs.offsetHeight;
+    ctx = cvs.getContext('2d');
+    ctx.strokeStyle = '#8b5cf6'; // Ethereal purple
+    ctx.lineWidth = 3;
+    ctx.lineCap = 'round';
+
+    if (ganzfeldState && ganzfeldState.imageData) {
+       let img = new Image();
+       img.onload = () => ctx.drawImage(img, 0, 0);
+       img.src = ganzfeldState.imageData;
+    }
+
+    const getPos = (e) => {
+      const rect = cvs.getBoundingClientRect();
+      const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+      const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+      return { x: clientX - rect.left, y: clientY - rect.top };
+    };
+
+    const start = (e) => { e.preventDefault(); drawing = true; const pos = getPos(e); ctx.beginPath(); ctx.moveTo(pos.x, pos.y); };
+    const move = (e) => { if (!drawing) return; e.preventDefault(); const pos = getPos(e); ctx.lineTo(pos.x, pos.y); ctx.stroke(); };
+    const stop = (e) => { if (!drawing) return; e.preventDefault(); drawing = false; };
+
+    cvs.addEventListener('mousedown', start);
+    cvs.addEventListener('mousemove', move);
+    cvs.addEventListener('touchstart', start, {passive: false});
+    cvs.addEventListener('touchmove', move, {passive: false});
+    if (!winBound) { winBound = true; window.addEventListener('mouseup', stop); window.addEventListener('touchend', stop); }
+  }
+
+// =================================================================
+  // I18N - ÇEVİRİ YÖNETİMİ
+  // =================================================================
+  const I18N = {
+    en: {
+      report_title: 'Ganzfeld Test Report', default_name: 'Guest',
+      modules: 'Modules', data: 'Data', privacy: 'Privacy: Data is only stored in your browser. Not sent to a server.',
+      clear_confirm: 'Delete all local data? This action cannot be undone.',
+      clear_success: 'All data deleted successfully. Refreshing page...',
+      import_confirm: 'Overwrite existing data?',
+      import_success: 'Data loaded successfully. Refreshing page...',
+      import_error: 'Failed to load file or invalid format.',
+      error: 'Error',
+      total: 'Total', rate: 'Rate',
+      profile_updated: 'Profile updated', seed_updated: 'Seed updated', session_saved: 'Session saved',
+      dashboard: 'Dashboard', dashboard_desc: 'View your statistics summary and badges.',
+      ganzfeld: 'Mini Ganzfeld', ganzfeld_desc: 'You need to guess the single correct target among 4 different objects or phenomena compiled from a broader pool to determine your accuracy rate.',
+      about: 'About / Warning', about_desc: 'Information about the application and user guide.',
+      settings: 'Settings', settings_desc: 'Manage RNG seed and profile.',
+      onboarding: 'Mini Guide',
+      step2: 'In Ganzfeld, write impressions first, then make your choice.',
+      rng_seed: 'RNG Seed', rng_note: 'For transparency, all randomness is generated with this seed.',
+      randomize: 'Randomize', set_seed: 'Set Seed',
+      save: 'Save',
+      profile: 'Profile', name: 'Name/Nickname', badges: 'Badges',
+      json_dl: 'Download JSON', csv_dl: 'Download CSV', png_report: 'Report PNG', json_ul: 'Load JSON', delete_all: 'Delete All Data',
+      new_session: 'New Session', save_session: 'Save Session', no_records: 'No records yet.', history: 'History',
+      result: 'Result', target: 'Target', choice: 'Choice', impressions: 'Impressions',
+      matched: 'Matched', not_matched: 'Not Matched', status: 'Status', action: 'Action', summary: 'Summary', date: 'Date', time: 'Time', note: 'Note',
+      happened: 'Happened', not_happened: 'Did Not Happen',
+      settings_profile_title: 'Profile Settings',
+      settings_rng_title: 'RNG Settings',
+      ganz_choice_title: 'Choice Based on Impressions',
+      ganz_choice_intro: 'Which target best matches your impressions?',
+      none: 'None',
+      time_analysis_title: 'Time-Transcendent Analysis',
+      time_analysis_desc: 'When in deep focus (7-10), your success rate is <b>%{high}</b>; when scattered (1-6), it is <b>%{low}</b>.',
+      time_analysis_note_good: 'It appears your ESP ability works much stronger when you are peaceful!',
+      time_analysis_note_bad: 'Your focus state continues to affect your test results.',
+      ganz_ind_title: 'Ganzfeld Induction (Preparation)',
+      ganz_ind_desc: 'Please get into a comfortable position. Slow your breathing to the rhythm of the circle on the screen. Wearing headphones and playing white/pink noise is recommended.',
+      noise_type: 'Noise Type',
+      noise_pink: 'Pink Noise',
+      noise_white: 'White Noise',
+      volume: 'Volume',
+      stop_audio: 'Stop Audio',
+      start_audio: 'Start Audio',
+      ganz_ind_note: '<b class="text-primary">Note:</b> As per a true Ganzfeld experiment, the noise will continue playing in the background until you finish the test (or stop it manually). This helps you detach from the external world.',
+      ganz_start_impress_btn: 'Ready, Proceed to Impressions',
+      ganz_imp_title: 'Impressions and Mind Sketch',
+      ganz_imp_desc: 'Note down or sketch the shapes, colors, and symbols that appear in your mind.',
+      ganz_imp_placeholder: 'Image, color, feeling you see...',
+      clear: 'Clear',
+      meta_state_title: 'Meta-Cognitive State',
+      meta_state_desc: 'Before selecting the targets, please honestly evaluate: What is your current mood, peace, and focus level?',
+      scattered: 'Scattered (1)',
+      deep_focus: 'Deep Focus (10)',
+      ganz_go_choice_btn: 'Proceed to Choice Phase',
+      hit_success: 'Successful Hit!',
+      miss_fail: 'Unfortunately, Wrong Choice',
+      actual_target: 'Actual Target',
+      your_impressions: 'Your Impressions:',
+      no_text_note: 'No text note.',
+      your_sketch: 'Your Mind Sketch:',
+      sim_match_title: 'Non-AI Semantic Match:',
+      matched_concepts: 'Matched Concepts in Target:',
+      no_match: 'No match found.',
+      sim_score_label: 'Perceptual Similarity Score:',
+      saved_focus: 'Your Saved Focus/Peace Score:',
+      enter_number_placeholder: 'Enter a numeric value...',
+      col_hit: 'Hit',
+      col_miss: 'Miss',
+      col_sim: 'Similarity',
+      col_focus: 'Focus',
+      about_p1: 'This tool is designed for conducting extrasensory perception (ESP) experiments. The Mini Ganzfeld module allows you to focus on feeling which of the target images was selected.',
+      about_p2: 'To improve the quality of the experiment, you can practice in a dark or dimly lit environment while listening to "pink noise" or "white noise" to detach from the external world.',
+      about_warning_title: 'Warning',
+      about_warning_text: 'This application is solely for entertainment and personal development purposes. It carries no scientific certainty and cannot be used as a medical diagnostic/treatment tool.'
+    },
+    tr: {
+      report_title: 'Ganzfeld Testi Raporu', default_name: 'Misafir',
+      modules: 'Modüller', data: 'Veri', privacy: 'Gizlilik: Veriler yalnızca tarayıcınızda saklanır. Sunucuya gönderilmez.',
+      clear_confirm: 'Tüm yerel veriler silinsin mi? Bu işlem geri alınamaz.',
+      clear_success: 'Tüm veriler başarıyla silindi. Sayfa yenileniyor...',
+      import_confirm: 'Mevcut verilerin üzerine yazılsın mı?',
+      import_success: 'Veriler başarıyla yüklendi. Sayfa yenileniyor...',
+      import_error: 'Dosya yüklenemedi veya geçersiz.',
+      error: 'Hata',
+      total: 'Toplam', rate: 'Oran',
+      profile_updated: 'Profil güncellendi', seed_updated: 'Tohum güncellendi', session_saved: 'Seans kaydedildi',
+      dashboard: 'Ana Panel', dashboard_desc: 'İstatistik özetinizi ve rozetlerinizi görün.',
+      ganzfeld: 'Mini Ganzfeld', ganzfeld_desc: 'Daha geniş bir havuzdan derlediğimiz 4 farklı nesne veya oluşum arasından tek doğru hedefi tahmin edebilmeniz ve doğruluk oranını bulmamız gerekiyor.',
+      about: 'Hakkında / Uyarı', about_desc: 'Uygulama hakkında bilgi ve kullanım rehberi.',
+      settings: 'Ayarlar', settings_desc: 'RNG tohumunu ve profilinizi yönetin.',
+      onboarding: 'Mini Rehber',
+      step2: 'Ganzfeld\'de izlenimleri önce yaz, sonra seçim yap.',
+      rng_seed: 'RNG Tohumu (Seed)', rng_note: 'Şeffaflık için tüm rastgelelik bu tohumla üretilir.',
+      randomize: 'Rastgeleleştir', set_seed: 'Tohum Belirle',
+      save: 'Kaydet',
+      profile: 'Profil', name: 'Ad/Rumuz', badges: 'Rozetler',
+      json_dl: 'JSON İndir', csv_dl: 'CSV İndir', png_report: 'Rapor PNG', json_ul: 'JSON Yükle', delete_all: 'Tüm Veriyi Sil',
+      new_session: 'Yeni Seans', save_session: 'Seansı Kaydet', no_records: 'Henüz kayıt yok.', history: 'Geçmiş',
+      result: 'Sonuç', target: 'Hedef', choice: 'Seçim', impressions: 'İzlenimler',
+      matched: 'Eşleşti', not_matched: 'Eşleşmedi', status: 'Durum', action: 'Eylem', summary: 'Özet', date: 'Tarih', time: 'Zaman', note: 'Not',
+      happened: 'Oldu', not_happened: 'Olmadı',
+      settings_profile_title: 'Profil Ayarları',
+      settings_rng_title: 'RNG (Randomness) Ayarları',
+      ganz_choice_title: 'İzlenimlere Göre Seçim',
+      ganz_choice_intro: 'Aşağıdaki hedeflerden hangisi izlenimlerinize en çok uyuyor?',
+
+      // Kalan kelimeler ve metinler
+      none: 'Yok',
+      time_analysis_title: 'Zaman-Ötesi Analiz',
+      time_analysis_desc: 'Derin odaktayken (7-10) başarı oranınız <b>%{high}</b>, dağınıkken (1-6) başarı oranınız <b>%{low}</b>.',
+      time_analysis_note_good: 'Görünen o ki huzurluyken ESP yeteneğiniz çok daha güçlü çalışıyor!',
+      time_analysis_note_bad: 'Odak durumunuz test sonuçlarınızı etkilemeye devam ediyor.',
+
+      ganz_ind_title: 'Ganzfeld İndüksiyonu (Hazırlık)',
+      ganz_ind_desc: 'Lütfen rahat bir pozisyona geçin. Nefesinizi ekrandaki dairenin ritmiyle yavaşlatın. Kulaklık takmanız ve beyaz/pembe gürültü açmanız önerilir.',
+      noise_type: 'Gürültü Tipi',
+      noise_pink: 'Pembe Gürültü (Pink)',
+      noise_white: 'Beyaz Gürültü (White)',
+      volume: 'Ses',
+      stop_audio: 'Sesi Durdur',
+      start_audio: 'Sesi Başlat',
+      ganz_ind_note: '<b class="text-primary">Not:</b> Gerçek bir Ganzfeld deneyi gereği, gürültü siz testi bitirene (veya manuel durdurana) kadar arka planda çalmaya devam edecektir. Bu, dış dünyadan kopmanızı sağlar.',
+      ganz_start_impress_btn: 'Hazırım, İzlenimlere Geç',
+
+      ganz_imp_title: 'İzlenimler ve Zihin Eskizi',
+      ganz_imp_desc: 'Zihninizde beliren şekilleri, renkleri ve sembolleri aşağıya not alın veya çizin.',
+      ganz_imp_placeholder: 'Gördüğünüz imge, renk, his...',
+      clear: 'Temizle',
+      meta_state_title: 'Meta-Bilişsel Durum',
+      meta_state_desc: 'Hedefleri seçmeden önce lütfen dürüstçe değerlendirin: Şu anki ruh haliniz, huzurunuz ve odaklanmanız ne seviyede?',
+      scattered: 'Dağınık (1)',
+      deep_focus: 'Derin Odak (10)',
+      ganz_go_choice_btn: 'Seçim Aşamasına Geç',
+
+      hit_success: 'Başarılı İsabet!',
+      miss_fail: 'Maalesef Yanlış Seçim',
+      actual_target: 'Gerçek Hedef',
+      your_impressions: 'Sizin İzlenimleriniz:',
+      no_text_note: 'Metin notu yok.',
+      your_sketch: 'Zihin Eskiziniz:',
+      sim_match_title: 'Yapay Zekasız Anlamsal Eşleşme:',
+      matched_concepts: 'Hedefteki Eşleşen Kavramlar:',
+      no_match: 'Hiç eşleşme bulunamadı.',
+      sim_score_label: 'Algısal Benzerlik Puanı:',
+      saved_focus: 'Kaydedilen Odak/Huzur Puanınız:',
+
+      enter_number_placeholder: 'Sayısal bir değer girin...',
+
+      col_hit: 'İsabet',
+      col_miss: 'Karavana',
+      col_sim: 'Benzerlik',
+      col_focus: 'Odak',
+
+      about_p1: 'Bu araç duyular dışı algı (ESP) deneyleri yapmanız için tasarlanmıştır. Mini Ganzfeld modülü, hedef görseller arasından hangisinin seçildiğini hissetmeye odaklanmanızı sağlar.',
+      about_p2: 'Deneyin kalitesini artırmak için karanlık veya loş bir ortamda, dış dünyadan kopmanızı sağlayan "pembe gürültü" (pink noise) veya "beyaz gürültü" dinleyerek pratik yapabilirsiniz.',
+      about_warning_title: 'Uyarı',
+      about_warning_text: 'Bu uygulama tamamen eğlence ve kişisel gelişim amaçlıdır. Herhangi bir bilimsel kesinlik taşımaz veya tıbbi bir teşhis/tedavi aracı olarak kullanılamaz.'
+    }
+  };
+
+  const LANG = 'tr';
+  function t(k) { return (I18N[LANG] && I18N[LANG][k]) || k }
+
+  // =================================================================
+
+  // =================================================================
+  // AUDIO GENERATOR (Pink/White Noise)
+  // =================================================================
+  const noiseCache = {};
+  function noiseUrl(type) {
+    if (noiseCache[type]) return noiseCache[type];
+    const rate = 22050, n = rate * 20, x = new Float32Array(n);
+    let b0 = 0, b1 = 0, b2 = 0, b3 = 0, b4 = 0, b5 = 0, b6 = 0, sum = 0;
+    for (let i = 0; i < n; i++) {
+      const w = Math.random() * 2 - 1;
+      if (type === 'white') { x[i] = w * 0.6; continue; }
+      b0 = 0.99886 * b0 + w * 0.0555179; b1 = 0.99332 * b1 + w * 0.0750759; b2 = 0.969 * b2 + w * 0.153852;
+      b3 = 0.8665 * b3 + w * 0.3104856; b4 = 0.55 * b4 + w * 0.5329522; b5 = -0.7616 * b5 - w * 0.016898;
+      x[i] = b0 + b1 + b2 + b3 + b4 + b5 + b6 + w * 0.5362; b6 = w * 0.115926; sum += x[i] * x[i];
+    }
+    const gain = type === 'white' ? 1 : 0.145 / Math.sqrt(sum / n);
+    const view = new DataView(new ArrayBuffer(44 + n * 2));
+    const text = (at, s) => { for (let i = 0; i < s.length; i++) view.setUint8(at + i, s.charCodeAt(i)); };
+    text(0, 'RIFF'); view.setUint32(4, 36 + n * 2, true); text(8, 'WAVE'); text(12, 'fmt ');
+    view.setUint32(16, 16, true); view.setUint16(20, 1, true); view.setUint16(22, 1, true);
+    view.setUint32(24, rate, true); view.setUint32(28, rate * 2, true); view.setUint16(32, 2, true); view.setUint16(34, 16, true);
+    text(36, 'data'); view.setUint32(40, n * 2, true);
+    for (let i = 0; i < n; i++) view.setInt16(44 + i * 2, Math.max(-0.6, Math.min(0.6, x[i] * gain)) * 32767, true);
+    return noiseCache[type] = URL.createObjectURL(new Blob([view], { type: 'audio/wav' }));
+  }
+  let ganzAudio = null;
+  function getGanzAudio() {
+    if (!ganzAudio) {
+      ganzAudio = document.createElement('audio');
+      ganzAudio.controls = true;
+      ganzAudio.loop = true;
+      ganzAudio.preload = 'none';
+      ganzAudio.style.cssText = 'width:100%;margin-top:0.75rem';
+      ganzAudio.dataset.type = 'pink';
+      ganzAudio.src = noiseUrl('pink');
+    }
+    ganzAudio.setAttribute('aria-label', t('noise_type'));
+    return ganzAudio;
+  }
+  function setNoiseType(type) {
+    const a = getGanzAudio();
+    const wasPlaying = !a.paused;
+    a.dataset.type = type;
+    a.src = noiseUrl(type === 'white' ? 'white' : 'pink');
+    if (wasPlaying) { const p = a.play(); if (p && p.catch) p.catch(() => {}); }
+  }
+  function stopAudio() { if (ganzAudio) ganzAudio.pause(); }
+
+// UYGULAMA DURUMU (STATE)
+  // =================================================================
+  const NS = 'ganzfeld-test-' + LANG + '-';
+  let currentView = 'dashboard';
+  let ganzfeldState = null;
+  const store = {
+    get: (k, d = null) => { try { const v = localStorage.getItem(NS + k); return v ? JSON.parse(v) : d } catch (e) { console.warn(e); return d } },
+    set: (k, v) => { try { localStorage.setItem(NS + k, JSON.stringify(v)) } catch (e) { console.warn(e) } },
+    del: (k) => localStorage.removeItem(NS + k),
+    clear: () => Object.keys(localStorage).filter(k => k.startsWith(NS)).forEach(k => localStorage.removeItem(k))
+  };
+
+  // =================================================================
+  // RNG (RASTGELE SAYI ÜRETECİ)
+  // =================================================================
+  function mulberry32(a) { return function () { let t = a += 0x6D2B79F5; t = Math.imul(t ^ t >>> 15, t | 1); t ^= t + Math.imul(t ^ t >>> 7, t | 61); return ((t ^ t >>> 14) >>> 0) / 4294967296 } }
+  let rngState = 0;
+  function initSeed() {
+    let seed = store.get('rng-seed', null);
+    if (!Number.isInteger(seed)) { seed = crypto.getRandomValues(new Uint32Array(1))[0]; store.set('rng-seed', seed); store.set('rng-state', seed); }
+    rngState = Number(store.get('rng-state', seed)) >>> 0;
+  }
+  function setSeed(v) { v = String(v == null ? '' : v).trim(); let n; if (/^\d+$/.test(v)) { n = Number(v) >>> 0; } else { n = 2166136261; for (let k = 0; k < v.length; k++) { n ^= v.charCodeAt(k); n = Math.imul(n, 16777619); } n = n >>> 0; } rngState = n; store.set('rng-seed', n); store.set('rng-state', n); showToast(t('seed_updated')); }
+  function srand() {
+    const r = mulberry32(rngState)();
+    rngState = (rngState + 0x6D2B79F5) >>> 0;
+    store.set('rng-state', rngState);
+    return r;
+  }
+  function shuffle(arr) { for (let i = arr.length - 1; i > 0; i--) { const j = Math.floor(srand() * (i + 1));[arr[i], arr[j]] = [arr[j], arr[i]]; } return arr; }
+
+  // =================================================================
+  // TEMEL VERİLER VE HAVUZLAR
+
+  const LIBRARIES = {
+    tr: [
+    { label: 'Kırmızı Elma', emoji: '🍎', tags: ['kırmızı', 'meyve', 'yiyecek', 'tatlı', 'doğa', 'yuvarlak', 'elma', 'sap'] },
+    { label: 'Güneşli Plaj', emoji: '🏖️', tags: ['güneş', 'sıcak', 'plaj', 'kum', 'deniz', 'su', 'mavi', 'sarı', 'tatil', 'okyanus'] },
+    { label: 'Kara Kedi', emoji: '🐈‍⬛', tags: ['siyah', 'kedi', 'hayvan', 'tüylü', 'karanlık', 'gözler', 'kuyruk', 'evcil'] },
+    { label: 'Eski Saat', emoji: '🕰️', tags: ['saat', 'zaman', 'eski', 'ahşap', 'tik tak', 'antika', 'mekanik', 'sayılar'] },
+    { label: 'Şimşek ve Fırtına', emoji: '⛈️', tags: ['şimşek', 'fırtına', 'yağmur', 'bulut', 'karanlık', 'gri', 'sarı', 'ışık', 'gökyüzü', 'elektrik'] },
+    { label: 'Gitar', emoji: '🎸', tags: ['müzik', 'gitar', 'enstrüman', 'ses', 'teller', 'ahşap', 'kırmızı', 'şarkı', 'çalgı'] },
+    { label: 'Ateş ve Kamp', emoji: '🔥', tags: ['ateş', 'sıcak', 'kamp', 'odun', 'kırmızı', 'turuncu', 'sarı', 'duman', 'yanmak'] },
+    { label: 'Kar ve Dağ', emoji: '🏔️', tags: ['kar', 'dağ', 'soğuk', 'beyaz', 'zirve', 'yüksek', 'buz', 'doğa', 'manzara'] },
+    { label: 'Kırmızı Gül', emoji: '🌹', tags: ['gül', 'kırmızı', 'çiçek', 'bitki', 'doğa', 'aşk', 'kokulu', 'yaprak', 'yeşil'] },
+    { label: 'Kahve Fincanı', emoji: '☕', tags: ['kahve', 'sıcak', 'fincan', 'içecek', 'kahverengi', 'duman', 'sabah', 'kafein'] },
+    { label: 'Ay ve Yıldızlar', emoji: '🌙', tags: ['ay', 'yıldız', 'gece', 'gökyüzü', 'karanlık', 'sarı', 'hilal', 'parlak', 'uzay'] },
+    { label: 'Gemi', emoji: '🚢', tags: ['gemi', 'deniz', 'su', 'mavi', 'ulaşım', 'büyük', 'okyanus', 'yolculuk', 'vapur'] },
+    { label: 'Kuş', emoji: '🕊️', tags: ['kuş', 'uçmak', 'hayvan', 'beyaz', 'kanat', 'gökyüzü', 'tüy', 'gagalı', 'özgürlük'] },
+    { label: 'Araba', emoji: '🚗', tags: ['araba', 'kırmızı', 'ulaşım', 'tekerlek', 'motor', 'yol', 'hızlı', 'araç'] },
+    { label: 'Göz', emoji: '👁️', tags: ['göz', 'görmek', 'insan', 'bakmak', 'gözbebeği', 'kirpik', 'organ'] },
+    { label: 'Ağaç', emoji: '🌳', tags: ['ağaç', 'yeşil', 'doğa', 'orman', 'yaprak', 'kahverengi', 'büyük', 'bitki'] },
+    { label: 'Balık', emoji: '🐟', tags: ['balık', 'su', 'deniz', 'hayvan', 'mavi', 'yüzmek', 'okyanus'] },
+    { label: 'Kitap', emoji: '📖', tags: ['kitap', 'okumak', 'kağıt', 'yazı', 'bilgi', 'sayfa', 'kelime'] },
+    { label: 'Kılıç', emoji: '🗡️', tags: ['kılıç', 'silah', 'metal', 'keskin', 'savaş', 'gri', 'bıçak'] },
+    { label: 'Elmas', emoji: '💎', tags: ['elmas', 'mücevher', 'parlak', 'mavi', 'sert', 'kıymetli', 'kristal'] },
+],
+    en: [
+{ label: 'Red Apple', emoji: '🍎', tags: ['red', 'fruit', 'food', 'sweet', 'nature', 'round', 'apple', 'stem'] },
+{ label: 'Sunny Beach', emoji: '🏖️', tags: ['sun', 'warm', 'beach', 'sand', 'sea', 'water', 'blue', 'yellow', 'holiday', 'ocean'] },
+{ label: 'Black Cat', emoji: '🐈‍⬛', tags: ['black', 'cat', 'animal', 'furry', 'dark', 'eyes', 'tail', 'pet'] },
+{ label: 'Old Clock', emoji: '🕰️', tags: ['clock', 'time', 'old', 'wood', 'tick tock', 'antique', 'mechanical', 'numbers'] },
+{ label: 'Lightning and Storm', emoji: '⛈️', tags: ['lightning', 'storm', 'rain', 'cloud', 'dark', 'gray', 'yellow', 'light', 'sky', 'electric'] },
+{ label: 'Guitar', emoji: '🎸', tags: ['music', 'guitar', 'instrument', 'sound', 'strings', 'wood', 'red', 'song', 'play'] },
+{ label: 'Fire and Camp', emoji: '🔥', tags: ['fire', 'warm', 'camp', 'wood', 'red', 'orange', 'yellow', 'smoke', 'burn'] },
+{ label: 'Snow and Mountain', emoji: '🏔️', tags: ['snow', 'mountain', 'cold', 'white', 'peak', 'high', 'ice', 'nature', 'landscape'] },
+{ label: 'Red Rose', emoji: '🌹', tags: ['rose', 'red', 'flower', 'plant', 'nature', 'love', 'fragrant', 'leaf', 'green'] },
+{ label: 'Coffee Cup', emoji: '☕', tags: ['coffee', 'warm', 'cup', 'drink', 'brown', 'smoke', 'morning', 'caffeine'] },
+{ label: 'Moon and Stars', emoji: '🌙', tags: ['moon', 'star', 'night', 'sky', 'dark', 'yellow', 'crescent', 'bright', 'space'] },
+{ label: 'Ship', emoji: '🚢', tags: ['ship', 'sea', 'water', 'blue', 'transport', 'big', 'ocean', 'journey', 'ferry'] },
+{ label: 'Bird', emoji: '🕊️', tags: ['bird', 'fly', 'animal', 'white', 'wing', 'sky', 'feather', 'beak', 'freedom'] },
+{ label: 'Car', emoji: '🚗', tags: ['car', 'red', 'transport', 'wheel', 'engine', 'road', 'fast', 'vehicle'] },
+{ label: 'Eye', emoji: '👁️', tags: ['eye', 'see', 'human', 'look', 'pupil', 'eyelash', 'organ'] },
+{ label: 'Tree', emoji: '🌳', tags: ['tree', 'green', 'nature', 'forest', 'leaf', 'brown', 'big', 'plant'] },
+{ label: 'Fish', emoji: '🐟', tags: ['fish', 'water', 'sea', 'animal', 'blue', 'swim', 'ocean'] },
+{ label: 'Book', emoji: '📖', tags: ['book', 'read', 'paper', 'writing', 'knowledge', 'page', 'word'] },
+{ label: 'Sword', emoji: '🗡️', tags: ['sword', 'weapon', 'metal', 'sharp', 'war', 'gray', 'knife'] },
+{ label: 'Diamond', emoji: '💎', tags: ['diamond', 'jewel', 'shiny', 'blue', 'hard', 'precious', 'crystal'] },
+]
+  };
+  const GANZFELD_LIBRARY = LIBRARIES[LANG];
+
+  let NAV_ITEMS = [];
+
+  // =================================================================
+  // YARDIMCI FONKSİYONLAR
+  // =================================================================
+
+  const $ = (selector) => document.querySelector(selector);
+  const $$ = (selector) => document.querySelectorAll(selector);
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch])); }
+  function pc(n) { return LANG === 'tr' ? '%' + n : n + '%'; }
+  const LOCALE = LANG === 'tr' ? 'tr-TR' : 'en-US';
+
+  function fmtDate(ts) { return new Date(ts).toLocaleString(LOCALE, { dateStyle: 'short', timeStyle: 'short' }) }
+
+  function percent(x) { return new Intl.NumberFormat(LOCALE, { style: 'percent', minimumFractionDigits: 1, maximumFractionDigits: 1 }).format(x) }
+  function uid() { return Date.now().toString(36) + Math.random().toString(36).substring(2, 9) }
+
+  function binomTailGE(n, k, p) {
+    function logFact(m) { let s = 0; for (let i = 2; i <= m; i++) s += Math.log(i); return s }
+    function logChoose(n, r) { return logFact(n) - logFact(r) - logFact(n - r) }
+    function logBinom(n, r, p) { return logChoose(n, r) + r * Math.log(p) + (n - r) * Math.log(1 - p) }
+    let sum = 0;
+    for (let r = k; r <= n; r++) { sum += Math.exp(logBinom(n, r, p)) }
+    return sum;
+  }
+
+  function download(filename, text) { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type: 'text/plain' })); a.download = filename; a.click(); URL.revokeObjectURL(a.href); }
+
+  var toastTimer = null, toastTimer2 = null;
+  function showToast(message, duration = 3000) {
+    let toast = $('#toast');
+    if (!toast) {
+      toast = document.createElement('div');
+      toast.id = 'toast';
+      toast.className = 'toast';
+      toast.setAttribute('role', 'status');
+      toast.setAttribute('aria-live', 'polite');
+      document.body.appendChild(toast);
+    }
+    clearTimeout(toastTimer); clearTimeout(toastTimer2);
+    toast.textContent = message;
+    toastTimer2 = setTimeout(() => toast.classList.add('show'), 10);
+    toastTimer = setTimeout(() => {
+      toast.classList.remove('show');
+      toastTimer2 = setTimeout(() => toast.remove(), 300);
+    }, duration);
+  }
+
+  function showModal(title, message, onConfirm) {
+    $('#modal-title').textContent = title;
+    $('#modal-message').textContent = message;
+    $('#modal').classList.remove('hidden');
+
+    const newConfirmBtn = $('#modal-confirm').cloneNode(true);
+    $('#modal-confirm').parentNode.replaceChild(newConfirmBtn, $('#modal-confirm'));
+
+    const newCancelBtn = $('#modal-cancel').cloneNode(true);
+    $('#modal-cancel').parentNode.replaceChild(newCancelBtn, $('#modal-cancel'));
+
+    newConfirmBtn.addEventListener('click', () => {
+      onConfirm();
+      $('#modal').classList.add('hidden');
+    });
+    newCancelBtn.addEventListener('click', () => {
+      $('#modal').classList.add('hidden');
+    });
+  }
+
+  const whole = (v, min, max, other) => Number.isInteger(v) && v >= min && v <= max ? v : other;
+  function getSessions() {
+    const all = store.get('ganzfeld-sessions', []);
+    return (Array.isArray(all) ? all : [])
+      .filter(s => s && Number.isFinite(s.ts) && s.ts > 0 && s.ts < 8.64e15 && (s.score === 0 || s.score === 4))
+      .map(s => {
+        const hit = [...LIBRARIES.tr, ...LIBRARIES.en].find(x => x.label === s.targetLabel);
+        return { id: String(s.id), ts: s.ts, score: s.score, hits: s.score === 4 ? 1 : 0, n: 1,
+          simScore: whole(s.simScore, 0, 100, 0), focusScore: whole(s.focusScore, 1, 10, 5),
+          targetLabel: hit ? hit.label : '', targetEmoji: hit ? hit.emoji : '' };
+      });
+  }
+  function getProfile() { const p = store.get('profile', null) || {}; return { name: typeof p.name === 'string' ? p.name : '', badges: Array.isArray(p.badges) ? p.badges.filter(b => b === 'Ganz Explorer') : [] } }
+  function setProfile(p) { store.set('profile', p) }
+  function awardBadges() {
+    const p = getProfile();
+    if (getSessions().length >= 5 && !p.badges.includes('Ganz Explorer')) p.badges.push('Ganz Explorer');
+    setProfile(p);
+  }
+
+  // =================================================================
+  // SAYFA GÖRÜNÜMÜ OLUŞTURMA (RENDERING)
+  // =================================================================
+
+  const viewContent = $('#view-content');
+  const viewHeader = $('#view-header');
+
+  function navigateTo(viewId) {
+    currentView = viewId;
+    store.set('last-view', viewId);
+
+    document.querySelectorAll('.nav-btn').forEach(b => {
+      if (b.dataset.view === viewId) b.classList.add('active');
+      else b.classList.remove('active');
+    });
+
+    renderView();
+
+    const shell = document.querySelector('.esp-takeover');
+    if (window.innerWidth < 768) {
+      const mainEl = document.querySelector('.app-main');
+      if (mainEl && mainEl.getBoundingClientRect().top < -10) mainEl.scrollIntoView({ behavior: 'smooth' });
+    } else if (shell && shell.getBoundingClientRect().top < -10) {
+      shell.scrollIntoView();
+    }
+  }
+
+  const APP_H1 = { tr: 'Ganzfeld Testi', en: 'Ganzfeld Test' };
+  function renderView() {
+    const item = NAV_ITEMS.find(n => n.id === currentView);
+    viewHeader.innerHTML = `
+      <h1 class="text-3xl font-bold">${APP_H1[LANG]}</h1>
+      <h2 class="text-xl font-bold mt-2">${item.label}</h2>
+      <p class="text-sm text-muted mt-1">${item.desc}</p>
+    `;
+
+    $$('.nav-btn').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.view === currentView);
+    });
+
+    if (currentView !== 'ganzfeld') stopAudio();
+    viewContent.innerHTML = '';
+    switch (currentView) {
+      case 'dashboard': renderDashboard(); break;
+      case 'ganzfeld': renderGanzfeld(); break;
+      case 'about': renderAbout(); break;
+      case 'settings': renderSettings(); break;
+      default: viewContent.innerHTML = `<p>${t('no_records')}</p>`;
+    }
+  }
+
+
+  function renderAbout() {
+    viewContent.innerHTML = `
+      <div class="card max-w-3xl mx-auto space-y-4" style="line-height: 1.6;">
+        <h2 class="text-2xl font-bold mb-4">${t('about')}</h2>
+        <p>${t('about_p1')}</p>
+        <p>${t('about_p2')}</p>
+        <div class="bg-inset p-4 rounded-md text-sm border-l-4 border-yellow-500 mt-6">
+          <h3 class="font-bold text-yellow-600 mb-2">${t('about_warning_title')}</h3>
+          <p>${t('about_warning_text')}</p>
+        </div>
+      </div>
+    `;
+  }
+
+  function renderSettings() {
+    const seed = Number(store.get('rng-seed')) >>> 0;
+    const prof = getProfile();
+    viewContent.innerHTML = `
+      <div class="max-w-2xl mx-auto space-y-6">
+        <div class="card">
+          <h3 class="font-medium mb-4">${t('settings_profile_title')}</h3>
+          <div>
+            <label for="settings-name" class="label">${t('name')}</label>
+            <input id="settings-name" type="text" class="input mt-1" value="${esc(prof.name)}" placeholder="${t('name')}">
+          </div>
+          <button data-action="settings-save-profile" class="btn primary w-full mt-4">${t('save')}</button>
+        </div>
+
+        <div class="card">
+          <h3 class="font-medium mb-4">${t('settings_rng_title')}</h3>
+          <p class="text-sm text-muted mb-4">${t('rng_note')}</p>
+          <div>
+            <label for="settings-seed" class="label">${t('rng_seed')}</label>
+            <input id="settings-seed" type="text" class="input mt-1" value="${esc(seed)}" placeholder="${t('enter_number_placeholder')}">
+          </div>
+          <button data-action="settings-save-rng" class="btn primary w-full mt-4">${t('save')}</button>
+        </div>
+      </div>
+    `;
+  }
+
+  // --- Dashboard ---
+function renderDashboard() {
+    const g = getSessions();
+    const prof = getProfile();
+    const gHits = g.reduce((a, s) => a + (s.score === 4 ? 1 : 0), 0);
+    const gN = g.length;
+
+    // Zaman-Ötesi Analiz
+    const highFocus = g.filter(s => s.focusScore >= 7);
+    const lowFocus = g.filter(s => s.focusScore <= 6);
+    const highHits = highFocus.reduce((a, s) => a + (s.score === 4 ? 1 : 0), 0);
+    const lowHits = lowFocus.reduce((a, s) => a + (s.score === 4 ? 1 : 0), 0);
+    const highRate = highFocus.length ? Math.round((highHits / highFocus.length) * 100) : 0;
+    const lowRate = lowFocus.length ? Math.round((lowHits / lowFocus.length) * 100) : 0;
+
+    const analysisDesc = t('time_analysis_desc').replace('%{high}', pc(highRate)).replace('%{low}', pc(lowRate));
+    const analysisNote = highRate > lowRate ? t('time_analysis_note_good') : t('time_analysis_note_bad');
+
+    const analysisHtml = gN > 2 && highFocus.length > 0 && lowFocus.length > 0 ? `
+      <div class="mt-4 p-3 bg-inset rounded-md border border-primary text-sm">
+        <h4 class="font-bold text-primary mb-1">${t('time_analysis_title')}</h4>
+        <p>${analysisDesc}</p>
+        <p class="text-muted text-xs mt-1">${analysisNote}</p>
+      </div>
+    ` : '';
+
+
+    viewContent.innerHTML = `
+      <div class="grid-dashboard">
+        <div class="dash-main space-y-6">
+          <div class="card">
+            <h3 class="font-medium mb-4">${t('profile')}</h3>
+            <div class="flex flex-row items-center gap-4 mb-4">
+              <input id="pfname" type="text" placeholder="${t('name')}" value="${esc(prof.name)}" data-action="save-name" class="input flex-1" />
+            </div>
+            <h4 class="text-sm font-medium text-muted mb-2">${t('badges')}</h4>
+            <div class="flex flex-wrap gap-2">
+              ${prof.badges.length ? prof.badges.map(b => `<span class="chip indigo">${esc(b)}</span>`).join('') : `<span class="text-sm text-muted">${t('none')}</span>`}
+            </div>
+          </div>
+
+          <div class="card">
+            <h3 class="font-medium mb-4">${t('summary')}</h3>
+            <div class="space-y-3">
+              ${renderStat(t('ganzfeld'), `${gHits}/${gN}`, gN ? percent(gHits / gN) : '—')}
+              ${analysisHtml}
+            </div>
+          </div>
+        </div>
+
+        <div class="dash-side space-y-6">
+          <div class="card">
+            <h3 class="font-medium mb-4">${t('onboarding')}</h3>
+            <div class="space-y-2">
+              <button type="button" class="guide-link" data-action="navigate" data-view="about">
+                <span class="font-medium text-sm">1. ${t('ganzfeld')}</span>
+                <p class="text-xs text-muted mt-1">${t('step2')}</p>
+              </button>
+            </div>
+          </div>
+          <div class="card">
+            <h3 class="font-medium mb-4">${t('settings_rng_title')}</h3>
+            <p class="text-xs text-muted mb-2">${t('rng_note')}</p>
+            <div class="mono text-sm p-2 bg-inset rounded-md truncate">${Number(store.get('rng-seed')) >>> 0}</div>
+            <button data-action="navigate" data-view="settings" class="btn secondary w-full mt-4">${t('settings')}</button>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+  function renderStat(label, value, stat) {
+    return `
+      <div class="flex items-center justify-between">
+        <span class="text-muted">${label}</span>
+        <div class="flex items-center gap-2">
+          <span class="font-bold text-lg">${value}</span>
+          <span class="text-sm text-muted">(${stat})</span>
+        </div>
+      </div>
+    `;
+  }
+
+  // --- Ganzfeld ---
+  function startGanzfeldSession() {
+    const pool = shuffle([...GANZFELD_LIBRARY]).slice(0, 4);
+    ganzfeldState = {
+      id: uid(),
+      ts: Date.now(),
+      phase: 'induction',
+      pool: pool,
+      target: Math.floor(srand() * 4),
+      impressions: '',
+      imageData: null,
+      focusScore: 5,
+      choice: null
+    };
+    renderGanzfeld();
+  }
+  function renderGanzfeld() {
+    if (!ganzfeldState) startGanzfeldSession();
+    const s = ganzfeldState;
+
+
+    if (s.phase === 'induction') {
+      viewContent.innerHTML = `
+        <div class="card max-w-2xl text-center">
+          <h2 class="text-xl font-bold mb-2">${t('ganz_ind_title')}</h2>
+          <p class="text-sm text-muted mb-6">${t('ganz_ind_desc')}</p>
+
+          <div class="pacer-container">
+            <div class="pacer-circle"></div>
+          </div>
+
+          <div class="audio-controls mt-6">
+            <div class="flex items-center justify-between">
+              <label class="text-sm font-medium">${t('noise_type')}</label>
+              <select id="noiseType" class="input" style="width: auto; padding: 0.25rem 0.5rem;" data-action="ganz-audio-type">
+                <option value="pink">${t('noise_pink')}</option>
+                <option value="white">${t('noise_white')}</option>
+              </select>
+            </div>
+            <div id="ganz-audio-slot"></div>
+          </div>
+
+          <div class="mt-6 p-3 bg-inset rounded-md text-xs text-left text-muted">
+            ${t('ganz_ind_note')}
+          </div>
+
+          <button data-action="ganz-start-impress" class="btn primary w-full mt-6">${t('ganz_start_impress_btn')}</button>
+        </div>
+      `;
+      const audioSlot = document.getElementById('ganz-audio-slot');
+      if (audioSlot) {
+        const ga = getGanzAudio();
+        audioSlot.appendChild(ga);
+        const nt = document.getElementById('noiseType');
+        if (nt) nt.value = ga.dataset.type || 'pink';
+      }
+    } else if (s.phase === 'impress') {
+      viewContent.innerHTML = `
+        <div class="card max-w-2xl text-center">
+          <h2 class="text-xl font-bold mb-4">${t('ganz_imp_title')}</h2>
+          <p class="text-sm text-muted mb-4">${t('ganz_imp_desc')}</p>
+          <textarea id="impressionsInput" class="input" rows="3" placeholder="${t('ganz_imp_placeholder')}">${esc(s.impressions)}</textarea>
+
+          <div class="sketch-container">
+            <canvas id="sketchpad" class="sketchpad"></canvas>
+            <button data-action="ganz-clear-sketch" class="btn-tiny secondary" style="position: absolute; top: 10px; right: 10px;">${t('clear')}</button>
+          </div>
+
+          <div class="mt-8 mb-6 p-4 bg-inset rounded-md border" style="border-color: rgba(139, 92, 246, 0.3);">
+            <h4 class="font-bold text-sm mb-2 text-primary">${t('meta_state_title')}</h4>
+            <p class="text-xs text-muted mb-4">${t('meta_state_desc')}</p>
+            <div class="flex items-center gap-4">
+              <span class="text-xs font-bold text-muted">${t('scattered')}</span>
+              <input type="range" id="focusSlider" min="1" max="10" value="${s.focusScore || 5}" class="flex-1">
+              <span class="text-xs font-bold text-primary">${t('deep_focus')}</span>
+            </div>
+          </div>
+
+          <button data-action="ganz-go-choice" class="btn primary w-full">${t('ganz_go_choice_btn')}</button>
+        </div>
+      `;
+      setTimeout(initCanvas, 50);
+    } else if (s.phase === 'choice' || s.phase === 'choose') {
+      viewContent.innerHTML = `
+        <div class="card max-w-2xl">
+          <h3 class="font-medium text-lg mb-2">${t('ganz_choice_title')}</h3>
+          <p class="text-sm text-muted mb-4">${t('ganz_choice_intro')}</p>
+          <div class="ganz-grid">
+            ${s.pool.map((item, i) => `
+              <button data-action="ganz-choose" data-value="${i}" class="btn secondary" style="display:flex; flex-direction:column; align-items:center; gap:0.5rem; padding: 1.5rem;">
+                <span style="font-size: 2.5rem;">${item.emoji || ''}</span>
+                <span class="font-bold">${item.label || item}</span>
+              </button>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    } else if (s.phase === 'done' || s.phase === 'result') {
+      const correct = s.choice === s.target;
+      const targetObj = typeof s.pool[s.target] === 'string' ? { label: s.pool[s.target], emoji: '', tags: [] } : s.pool[s.target];
+      const sim = calculateSimilarity(s.impressions, targetObj.tags);
+
+      viewContent.innerHTML = `
+        <div class="card max-w-2xl text-center">
+          <h2 class="text-2xl font-bold mb-2 ${correct ? 'text-green-500' : 'text-danger'}">
+            ${correct ? t('hit_success') : t('miss_fail')}
+          </h2>
+          <div class="my-6">
+            <span style="font-size: 4rem;">${targetObj.emoji}</span>
+            <p class="font-medium text-lg mt-2">${targetObj.label}</p>
+            <p class="text-sm text-muted">${t('actual_target')}</p>
+          </div>
+
+          <div class="bg-inset p-4 rounded-md text-left mb-6">
+            <h4 class="font-medium text-sm mb-2">${t('your_impressions')}</h4>
+            <p class="text-sm mb-4">${s.impressions ? esc(s.impressions) : t('no_text_note')}</p>
+            ${s.imageData ? `<p class="font-medium text-sm mb-2">${t('your_sketch')}</p><img alt="${t('your_sketch')}" src="${s.imageData}" style="max-width:100%; border: 1px solid var(--c-border); border-radius: 0.5rem; background: var(--c-card);">` : ''}
+          </div>
+
+          <div class="bg-inset p-4 rounded-md text-left mb-6">
+            <h4 class="font-medium text-sm mb-2">${t('sim_match_title')}</h4>
+            <p class="text-sm">${t('matched_concepts')} ${sim.matched.length > 0 ? `<b class="text-primary">${sim.matched.join(', ')}</b>` : t('no_match')}</p>
+            <p class="text-lg font-bold mt-2">${t('sim_score_label')} <span class="text-primary">${pc(sim.score)}</span></p>
+          </div>
+
+          <div class="text-xs text-muted mb-4">${t('saved_focus')} ${s.focusScore || 5}/10</div>
+
+          <div class="flex flex-col md:flex-row gap-3 mt-4">
+            <button data-action="ganz-reset" class="btn secondary flex-1">${t('new_session')}</button>
+            <button data-action="ganz-save" class="btn primary flex-1">${t('save_session')}</button>
+          </div>
+        </div>
+        ${renderGanzfeldHistory()}
+      `;
+    }
+  }
+
+  function handleGanzfeldSave() {
+    const s = ganzfeldState;
+    const isHit = (s.choice === s.target);
+    const targetObj = typeof s.pool[s.target] === 'string' ? { label: s.pool[s.target], emoji: '', tags: [] } : s.pool[s.target];
+    const sim = calculateSimilarity(s.impressions, targetObj.tags);
+
+    const arr = getSessions();
+    arr.push({
+      id: s.id, ts: s.ts, hits: (isHit ? 1 : 0), score: (isHit ? 4 : 0), n: 1,
+      simScore: sim.score, targetLabel: targetObj.label, targetEmoji: targetObj.emoji,
+      focusScore: s.focusScore || 5
+    });
+    store.set('ganzfeld-sessions', arr);
+    awardBadges();
+    showToast(t('session_saved'));
+    ganzfeldState = null;
+    navigateTo('dashboard');
+  }
+  function renderGanzfeldHistory() {
+    const arr = getSessions();
+    if (arr.length === 0) return '';
+    const rows = arr.slice().reverse().map(s => `
+      <tr>
+        <td class="text-xs">${fmtDate(s.ts)}</td>
+        <td class="font-medium" style="font-size:1.2rem;" title="${esc(s.targetLabel || '')}">${s.targetEmoji || '-'}</td>
+        <td class="${s.score === 4 ? 'text-green-500' : 'text-red-500'}">${s.score === 4 ? t('col_hit') : t('col_miss')}</td>
+        <td class="text-xs font-bold text-primary">${pc(s.simScore || 0)}</td>
+        <td class="text-xs">${s.focusScore || 5}/10</td>
+      </tr>
+    `).join('');
+
+    return `
+      <div class="card max-w-4xl mt-6">
+        <h3 class="font-medium mb-4">${t('history')}</h3>
+        <div class="table-responsive">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>${t('date')}</th>
+                <th>${t('target')}</th>
+                <th>${t('result')}</th>
+                <th>${t('col_sim')}</th>
+                <th>${t('col_focus')}</th>
+              </tr>
+            </thead>
+            <tbody>${rows}</tbody>
+          </table>
+        </div>
+      </div>
+    `;
+  }
+
+  function handleAction(e) {
+    let target = e.target.closest('[data-action]');
+    if (!target) return;
+    if (e.type !== 'click' && target.tagName === 'BUTTON') return;
+    const action = target.dataset.action;
+    const val = target.dataset.value;
+    if ((action === 'save-name' || action === 'ganz-audio-type' || action === 'import-json') && e.type !== 'change') return;
+
+    switch (action) {
+      case 'navigate':
+        navigateTo(target.dataset.view);
+        break;
+      case 'save-name': {
+        const pn = getProfile(); pn.name = target.value.trim(); setProfile(pn);
+        showToast(t('profile_updated'));
+        break;
+      }
+
+      // --- Ganzfeld ---
+      case 'ganz-audio-type': {
+        setNoiseType(document.getElementById('noiseType').value);
+        break;
+      }
+      case 'ganz-start-impress': {
+        ganzfeldState.phase = 'impress';
+        renderGanzfeld();
+        break;
+      }
+      case 'ganz-clear-sketch': {
+        if(ctx) { ctx.clearRect(0,0, ctx.canvas.width, ctx.canvas.height); }
+        break;
+      }
+      case 'ganz-go-choice': {
+        const txt = document.getElementById('impressionsInput');
+        if(txt) ganzfeldState.impressions = txt.value;
+        const focusSlider = document.getElementById('focusSlider');
+        if (focusSlider) ganzfeldState.focusScore = parseInt(focusSlider.value, 10);
+
+        const cvs = document.getElementById('sketchpad');
+        if(cvs) ganzfeldState.imageData = cvs.toDataURL();
+
+        ganzfeldState.phase = 'choice';
+        renderGanzfeld();
+        break;
+      }
+      case 'ganz-choose': {
+        ganzfeldState.choice = parseInt(val, 10);
+        ganzfeldState.phase = 'result';
+        stopAudio();
+        renderGanzfeld();
+        break;
+      }
+      case 'ganz-save': {
+        handleGanzfeldSave();
+        break;
+      }
+      case 'ganz-reset': {
+        stopAudio();
+        ganzfeldState = null;
+        renderGanzfeld();
+        break;
+      }
+
+      // --- Ayarlar ---
+      case 'settings-save-profile':
+        const prof = getProfile();
+        prof.name = $('#settings-name').value.trim();
+        setProfile(prof);
+        showToast(t('profile_updated'));
+        break;
+      case 'settings-randomize-seed':
+        $('#settings-seed').value = (Date.now() & 0xffffffff) >>> 0;
+        break;
+      case 'settings-set-seed':
+      case 'settings-save-rng':
+        setSeed($('#settings-seed').value);
+        break;
+
+      // --- Veri Yönetimi ---
+      case 'clear-data':
+        showModal(t('delete_all'), t('clear_confirm'), () => {
+          store.clear();
+          showToast(t('clear_success'));
+          setTimeout(() => location.reload(), 1500);
+        });
+        break;
+      case 'export-json':
+        exportJSON();
+        break;
+      case 'export-csv':
+        exportCSV();
+        break;
+      case 'share-image':
+        shareImage();
+        break;
+      case 'import-json':
+        { const f = e.target.files[0]; e.target.value = ''; importJSON(f); }
+        break;
+    }
+  }
+
+  // =================================================================
+  // VERİ İÇE/DIŞA AKTARMA VE GÖRSEL PAYLAŞMA
+  // =================================================================
+
+  function exportJSON() {
+    const data = {};
+    Object.keys(localStorage).filter(k => k.startsWith(NS)).forEach(k => {
+      data[k.replace(NS, '')] = store.get(k.replace(NS, ''));
+    });
+    download(`ganzfeld-data.json`, JSON.stringify({ version: 2, exportedAt: Date.now(), lang: LANG, data }, null, 2));
+  }
+
+  function exportCSV() {
+    function toCSV(rows) { return rows.map(r => r.map(x => '"' + String(x).replace(/"/g, '""') + '"').join(',')).join('\n') }
+    const g = getSessions().map(s => [new Date(s.ts).toISOString(), s.targetLabel, s.hits, s.simScore, s.focusScore]);
+    download('ganzfeld-data.csv', toCSV([['time', 'target', 'hit (1/0)', 'similarity (%)', 'focus (1-10)'], ...g]));
+  }
+
+  function importJSON(file) {
+    if (!file) return;
+    showModal(t('json_ul'), t('import_confirm'), () => {
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const obj = JSON.parse(reader.result);
+          if (!obj || !obj.data) throw new Error(t('import_error'));
+          const has = k => Object.prototype.hasOwnProperty.call(obj.data, k);
+          ['profile', 'ganzfeld-sessions'].forEach(k => { if (has(k)) store.set(k, obj.data[k]); });
+          const seed = has('rng-seed') ? obj.data['rng-seed'] : null;
+          if (Number.isInteger(seed)) { store.set('rng-seed', seed); store.set('rng-state', Number.isInteger(obj.data['rng-state']) ? obj.data['rng-state'] : seed); }
+          showToast(t('import_success'));
+          setTimeout(() => location.reload(), 1500);
+        } catch (e) {
+          showModal(t('error'), t('import_error') + ': ' + e.message, () => {});
+        }
+      };
+      reader.readAsText(file);
+    });
+  }
+
+  function shareImage(){
+    const g = getSessions();
+    const gHits = g.reduce((a,s)=>a+(s.score===4?1:0),0), gN = g.length;
+    const name = (getProfile().name||t('default_name'));
+    const seed = store.get('rng-seed');
+    const w=1000,h=360;
+    const c=document.createElement('canvas');
+    c.width=w; c.height=h;
+    const ctx=c.getContext('2d');
+    const ggrad=ctx.createLinearGradient(0,0,w,h);
+    ggrad.addColorStop(0,'#f8fafc');
+    ggrad.addColorStop(1,'#f3e8ff');
+    ctx.fillStyle=ggrad;
+    ctx.fillRect(0,0,w,h);
+    ctx.fillStyle='#6d28d9';
+    ctx.font='700 28px Inter, system-ui, sans-serif';
+    ctx.fillText(t('report_title'), 24, 44);
+    ctx.fillStyle='#64748b';
+    ctx.font='16px Inter, system-ui, sans-serif';
+    ctx.fillText(new Date().toLocaleString(LOCALE), 24, 68);
+    ctx.fillStyle='#1e293b';
+    ctx.font='20px Inter, system-ui, sans-serif';
+    ctx.fillText(''+name, 24, 108);
+    ctx.fillStyle='#64748b';
+    ctx.font='14px Inter, system-ui, sans-serif';
+    ctx.fillText('Seed: '+seed, 24, 132);
+
+    function card(x,y,wc,hc,title,lines){
+      ctx.fillStyle='#ffffff';
+      ctx.strokeStyle='#ddd6fe';
+      ctx.lineWidth=1;
+      roundRect(ctx,x,y,wc,hc,16,true,true);
+      ctx.fillStyle='#1e293b';
+      ctx.font='700 18px Inter, system-ui, sans-serif';
+      ctx.fillText(title,x+16,y+28);
+      ctx.fillStyle='#64748b';
+      ctx.font='16px Inter, system-ui, sans-serif';
+      lines.forEach((ln,i)=> ctx.fillText(ln,x+16,y+60+i*22) )
+    }
+
+    function roundRect(ctx,x,y,w,h,r,fill,stroke){
+      if (typeof r === 'number') { r = {tl:r, tr:r, br:r, bl:r}; }
+      ctx.beginPath(); ctx.moveTo(x+r.tl, y); ctx.lineTo(x+w-r.tr, y);
+      ctx.quadraticCurveTo(x+w, y, x+w, y+r.tr); ctx.lineTo(x+w, y+h-r.br);
+      ctx.quadraticCurveTo(x+w, y+h, x+w-r.br, y+h); ctx.lineTo(x+r.bl, y+h);
+      ctx.quadraticCurveTo(x, y+h, x, y+h-r.bl); ctx.lineTo(x, y+r.tl);
+      ctx.quadraticCurveTo(x, y, x, y); ctx.closePath();
+      if(fill) ctx.fill(); if(stroke) ctx.stroke();
+    }
+
+    card(24,160,952,140,'Ganzfeld', [ `${t('total')}: ${gHits}/${gN}`, `${t('rate')}: ${gN? percent(gHits/gN):'—'}` ]);
+
+    ctx.fillStyle='#64748b'; ctx.font='12px Inter, system-ui, sans-serif'; ctx.fillText('tabirly.com', 24, h-20);
+    const url = c.toDataURL('image/png');
+    const a=document.createElement('a'); a.href=url; a.download='ganzfeld-report.png'; a.click();
+  }
+
+  // =================================================================
+  // UYGULAMAYI BAŞLATMA VE ARAYÜZ YENİLEME
+  // =================================================================
+  function updateUIText() {
+    const uiShell = document.querySelector('.esp-takeover');
+    if (uiShell) uiShell.setAttribute('lang', LANG);
+    NAV_ITEMS = [
+      { id: 'dashboard', label: t('dashboard'), desc: t('dashboard_desc') },
+      { id: 'ganzfeld', label: t('ganzfeld'), desc: t('ganzfeld_desc') },
+      { id: 'about', label: t('about'), desc: t('about_desc') },
+      { id: 'settings', label: t('settings'), desc: t('settings_desc') },
+    ];
+
+    const navContainer = $('#nav-container');
+    navContainer.innerHTML = NAV_ITEMS.map(item => `
+      <button class="nav-btn ${currentView === item.id ? 'active' : ''}" data-action="navigate" data-view="${item.id}">
+        ${item.label}
+      </button>
+    `).join('');
+
+    $('#nav_title').textContent = t('modules');
+    $('#data_title').textContent = t('data');
+    $('#privacy_note').textContent = t('privacy');
+    $('#btn_json').textContent = t('json_dl');
+    $('#btn_csv').textContent = t('csv_dl');
+    $('#btn_png').textContent = t('png_report');
+    $('#lbl_json').childNodes[0].nodeValue = t('json_ul');
+    $('#btn_clear').textContent = t('delete_all');
+  }
+
+  function initApp() {
+    // Sadece bir kez dinleyici atıyoruz! Tıklamalar artık çoğalmayacak.
+    document.body.addEventListener('click', handleAction);
+    document.body.addEventListener('input', handleAction);
+    document.body.addEventListener('change', handleAction);
+    document.body.addEventListener('blur', handleAction, true);
+
+    initSeed();
+    updateUIText();
+    navigateTo(currentView);
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initApp); else initApp();
+
+})();
+</script>
+</body>
+</html>
